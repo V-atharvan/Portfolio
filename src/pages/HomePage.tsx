@@ -22,9 +22,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenResume }) => {
       const element = document.getElementById(id);
       if (element) {
         setTimeout(() => {
-          const navOffset = 76;
           const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navOffset;
+          const offsetPosition = elementPosition + window.pageYOffset - 24;
           window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
         }, 100);
       }
@@ -35,28 +34,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenResume }) => {
 
   return (
     <div className="space-y-0">
-      {/* 1. Hero Section */}
       <Hero onOpenResume={onOpenResume} />
-
-      {/* 2. About Me Section */}
       <About />
-
-      {/* 3. Technical Skills Section */}
       <Skills />
-
-      {/* 4. Featured Projects Section */}
       <Projects />
-
-      {/* 5. Experience and Activities Section */}
       <Experience />
-
-      {/* 6. Achievements Section */}
       <Achievements />
-
-      {/* 7. Education Section */}
       <Education />
-
-      {/* 8. Contact Section */}
       <Contact />
     </div>
   );

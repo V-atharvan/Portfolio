@@ -28,12 +28,12 @@ export const ProjectChallengesSection: React.FC<ProjectChallengesSectionProps> =
             className="bg-white rounded-xl border border-portfolio-border p-6 sm:p-7 shadow-subtle space-y-4"
           >
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-portfolio-border">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-portfolio-forest bg-portfolio-sage-light px-2 py-0.5 rounded">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-portfolio-border">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <span className="text-xs font-mono font-bold text-portfolio-forest bg-portfolio-sage-light px-2 py-0.5 rounded shrink-0">
                   Challenge 0{idx + 1}
                 </span>
-                <h3 className="font-bold text-sm sm:text-base text-portfolio-charcoal">
+                <h3 className="font-bold text-sm sm:text-base text-portfolio-charcoal break-words">
                   {item.challenge}
                 </h3>
               </div>

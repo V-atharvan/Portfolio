@@ -96,9 +96,8 @@ export const ProjectLinksCard: React.FC<ProjectLinksCardProps> = ({
                   href={liveDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-800 text-white text-xs font-semibold hover:bg-emerald-900 transition-colors shadow-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 w-full justify-center sm:w-auto"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-portfolio-sage-light border border-portfolio-forest/25 text-portfolio-forest text-xs font-semibold hover:bg-portfolio-forest hover:text-portfolio-bg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-forest w-full justify-center sm:w-auto"
                 >
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span>Launch Live Deployed Prototype</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>

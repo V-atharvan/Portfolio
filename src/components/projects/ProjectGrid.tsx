@@ -11,7 +11,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
   const sortedProjects = [...projects].sort((a, b) => a.priorityOrder - b.priorityOrder);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+    <div className="divide-y divide-[#E5E7E2] border-t border-[#E5E7E2]">
       {sortedProjects.map((project) => (
         <ProjectCard key={project.id} project={project} />
       ))}

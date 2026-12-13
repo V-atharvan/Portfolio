@@ -103,10 +103,10 @@ export const ProjectNavigationFooter: React.FC<ProjectNavigationFooterProps> = (
         </Link>
         <Link
           to="/#projects"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-portfolio-border bg-white text-portfolio-charcoal hover:border-portfolio-forest transition-colors shadow-subtle font-mono text-[11px]"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-portfolio-border bg-portfolio-surface-subtle text-portfolio-charcoal hover:border-portfolio-forest transition-colors font-mono text-[11px]"
         >
           <LayoutGrid className="w-3.5 h-3.5 text-portfolio-forest" />
-          <span>View All 4 Projects Grid</span>
+          <span>View All Projects</span>
         </Link>
       </div>
     </nav>

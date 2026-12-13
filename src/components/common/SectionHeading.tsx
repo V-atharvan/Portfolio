@@ -9,7 +9,6 @@ interface SectionHeadingProps {
 }
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
-  badge,
   title,
   subtitle,
   align = 'left',
@@ -18,24 +17,15 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   const isCenter = align === 'center';
 
   return (
-    <div className={`mb-10 sm:mb-14 ${isCenter ? 'text-center max-w-2xl mx-auto' : 'max-w-3xl'} ${className}`}>
-      {badge && (
-        <div className={`inline-flex items-center gap-2 mb-3 ${isCenter ? 'justify-center' : ''}`}>
-          <span className="w-2 h-2 rounded-full bg-portfolio-sage" aria-hidden="true" />
-          <span className="text-xs uppercase font-mono tracking-widest text-portfolio-muted font-semibold">
-            {badge}
-          </span>
-        </div>
-      )}
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-portfolio-charcoal">
+    <div className={`mb-7 sm:mb-9 ${isCenter ? 'text-center max-w-2xl mx-auto' : 'max-w-[68ch]'} ${className}`}>
+      <h2 className="section-title-clamp font-sans font-bold tracking-tight text-[#303632]">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-base sm:text-lg text-portfolio-muted leading-relaxed font-normal">
+        <p className="mt-2 font-sans text-[17px] sm:text-[18px] text-[#737A75] leading-[1.6]">
           {subtitle}
         </p>
       )}
-      <div className={`mt-4 w-12 h-0.5 bg-portfolio-sage/40 rounded-full ${isCenter ? 'mx-auto' : ''}`} aria-hidden="true" />
     </div>
   );
 };

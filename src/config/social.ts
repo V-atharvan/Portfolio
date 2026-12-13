@@ -7,6 +7,17 @@ export interface SocialItem {
   isAvailable: boolean;
 }
 
+const DEFAULT_WHATSAPP_NUMBER = '919175485845';
+const DEFAULT_WHATSAPP_MESSAGE =
+  'Hi Atharva, I visited your portfolio and would like to connect.';
+
+const configuredWhatsappNumber = (
+  import.meta.env.VITE_WHATSAPP_NUMBER || DEFAULT_WHATSAPP_NUMBER
+).replace(/[^\d]/g, '');
+
+const configuredWhatsappMessage =
+  import.meta.env.VITE_WHATSAPP_MESSAGE || DEFAULT_WHATSAPP_MESSAGE;
+
 export const socialConfig = {
   github: {
     id: 'github',
@@ -31,5 +42,15 @@ export const socialConfig = {
     handle: 'atharva.vaddepalli.dev@gmail.com',
     ariaLabel: 'Send email to Atharva Vaddepalli',
     isAvailable: true,
+  },
+  whatsapp: {
+    id: 'whatsapp',
+    name: 'WhatsApp',
+    phoneNumber: configuredWhatsappNumber,
+    prefilledMessage: configuredWhatsappMessage,
+    url: `https://wa.me/${configuredWhatsappNumber}?text=${encodeURIComponent(configuredWhatsappMessage)}`,
+    handle: '+91 91754 85845',
+    ariaLabel: 'Chat with Atharva Vaddepalli on WhatsApp',
+    isAvailable: Boolean(configuredWhatsappNumber),
   },
 };

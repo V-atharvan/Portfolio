@@ -72,14 +72,14 @@ ${personalConfig.supportingIntroduction}
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-portfolio-charcoal/50 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#303632]/40"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-modal-title"
     >
       <div
-        className="bg-white rounded-xl shadow-2xl border border-portfolio-border max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden text-portfolio-charcoal"
+        className="bg-[#FAF9F5] rounded-lg border border-portfolio-border max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden text-portfolio-charcoal"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header toolbar */}
@@ -158,6 +158,14 @@ ${personalConfig.supportingIntroduction}
               <a href={socialConfig.linkedin.url} target="_blank" rel="noopener noreferrer" className="text-portfolio-forest hover:underline">
                 {socialConfig.linkedin.handle}
               </a>
+              {socialConfig.whatsapp.isAvailable && (
+                <>
+                  <span>•</span>
+                  <a href={socialConfig.whatsapp.url} target="_blank" rel="noopener noreferrer" className="text-portfolio-forest hover:underline">
+                    WhatsApp
+                  </a>
+                </>
+              )}
             </div>
           </div>
 

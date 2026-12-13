@@ -41,8 +41,8 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantClasses = {
-    primary: 'bg-portfolio-forest text-portfolio-bg hover:bg-portfolio-forest-hover shadow-subtle hover:shadow-card',
-    secondary: 'bg-white text-portfolio-forest border border-portfolio-border hover:border-portfolio-sage hover:bg-portfolio-surface-subtle shadow-subtle',
+    primary: 'bg-portfolio-forest text-portfolio-bg hover:bg-portfolio-forest-hover',
+    secondary: 'bg-portfolio-surface text-portfolio-forest border border-portfolio-forest/25 hover:bg-portfolio-forest hover:text-portfolio-bg',
     outline: 'bg-transparent text-portfolio-charcoal border border-portfolio-border hover:border-portfolio-forest hover:text-portfolio-forest',
     ghost: 'bg-transparent text-portfolio-charcoal hover:text-portfolio-forest hover:bg-portfolio-sage-light/50',
   };

@@ -14,24 +14,15 @@ export const SectionContainer: React.FC<SectionContainerProps> = ({
   children,
   className = '',
   hasBorderTop = true,
-  background = 'primary',
 }) => {
-  const bgClasses = {
-    primary: 'bg-[#F7F7F2]',
-    white: 'bg-white',
-    muted: 'bg-[#F0F1EC]',
-  };
-
   return (
     <section
       id={id}
-      className={`py-14 sm:py-20 lg:py-24 ${bgClasses[background]} ${
-        hasBorderTop ? 'border-t border-portfolio-border' : ''
+      className={`py-10 sm:py-14 bg-[#F7F7F2] scroll-mt-6 ${
+        hasBorderTop ? 'border-t border-[#E5E7E2]' : ''
       } ${className}`}
     >
-      <Container>
-        {children}
-      </Container>
+      <Container>{children}</Container>
     </section>
   );
 };

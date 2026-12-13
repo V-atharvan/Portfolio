@@ -30,7 +30,7 @@ export const ProjectVisualSchematic: React.FC<ProjectVisualSchematicProps> = ({
         </span>
       </div>
 
-      <div className="bg-white rounded-2xl border border-portfolio-border p-6 sm:p-8 shadow-card space-y-6">
+      <div className="bg-white rounded-xl border border-portfolio-border p-6 sm:p-8 space-y-6">
         {/* Schematic Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-portfolio-border">
           <div>
