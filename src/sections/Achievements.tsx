@@ -10,7 +10,7 @@ export const Achievements: React.FC = () => {
 
       <div className="divide-y divide-[#E5E7E2] border-t border-[#E5E7E2]">
         {achievementsData.map((item) => (
-          <article key={item.id} className="py-6 sm:py-7 max-w-[66ch]">
+          <article key={item.id} className="py-6 sm:py-7">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="text-[18px] sm:text-[19px] font-sans font-bold text-[#303632]">
                 {item.title}
@@ -26,7 +26,7 @@ export const Achievements: React.FC = () => {
               <span className="text-[#263B32]">{item.organization}</span> · {item.category}
             </p>
 
-            <p className="mt-2.5 editorial-prose">
+            <p className="mt-2.5 editorial-prose max-w-[700px]">
               {item.description}
             </p>
           </article>

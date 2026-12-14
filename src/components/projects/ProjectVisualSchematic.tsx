@@ -55,7 +55,7 @@ export const ProjectVisualSchematic: React.FC<ProjectVisualSchematicProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
             {stages.map((stage, idx) => {
               const isSelected = activeStageIndex === idx;
               return (
@@ -63,9 +63,9 @@ export const ProjectVisualSchematic: React.FC<ProjectVisualSchematicProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => setActiveStageIndex(idx)}
-                  className={`text-left p-2.5 sm:p-3 rounded-lg border transition-all text-xs font-medium min-w-0 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-forest ${
+                  className={`text-left p-2.5 sm:p-3 min-h-[44px] rounded-lg border transition-all text-xs font-medium min-w-0 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-forest ${
                     isSelected
-                      ? 'bg-portfolio-forest text-white border-portfolio-forest shadow-sm'
+                      ? 'bg-portfolio-forest text-white border-portfolio-forest'
                       : 'bg-portfolio-surface-subtle text-portfolio-charcoal border-portfolio-border hover:border-portfolio-sage'
                   }`}
                   aria-pressed={isSelected}
@@ -113,10 +113,10 @@ export const ProjectVisualSchematic: React.FC<ProjectVisualSchematicProps> = ({
                 {activeStage.subItems.map((sub, sIdx) => (
                   <div
                     key={sIdx}
-                    className="p-2.5 rounded bg-white border border-portfolio-border text-xs text-portfolio-charcoal font-mono flex items-center gap-2 shadow-subtle"
+                    className="p-2.5 rounded bg-white border border-portfolio-border text-xs text-portfolio-charcoal font-mono flex items-start gap-2 min-w-0"
                   >
-                    <ArrowRight className="w-3 h-3 text-portfolio-sage shrink-0" />
-                    <span className="truncate">{sub}</span>
+                    <ArrowRight className="w-3 h-3 text-portfolio-sage shrink-0 mt-0.5" />
+                    <span className="break-words min-w-0">{sub}</span>
                   </div>
                 ))}
               </div>

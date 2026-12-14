@@ -101,7 +101,7 @@ export const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
         </div>
 
         {/* Short Executive Summary */}
-        <p className="editorial-prose max-w-[68ch]">
+        <p className="editorial-prose max-w-[700px]">
           {project.shortDescription}
         </p>
       </div>

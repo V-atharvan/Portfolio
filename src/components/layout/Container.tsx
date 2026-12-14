@@ -12,7 +12,9 @@ export const Container: React.FC<ContainerProps> = ({
   as: Component = 'div',
 }) => {
   return (
-    <Component className={`max-w-[840px] mx-auto px-5 sm:px-8 w-full ${className}`}>
+    <Component
+      className={`w-[calc(100%-32px)] xs:w-[calc(100%-40px)] sm:w-[calc(100%-64px)] md:w-[calc(100%-80px)] max-w-[1000px] mx-auto ${className}`}
+    >
       {children}
     </Component>
   );

@@ -8,7 +8,7 @@ export const About: React.FC = () => {
     <SectionContainer id="about">
       <SectionHeading title="About" />
 
-      <div className="max-w-[68ch] space-y-5 editorial-prose">
+      <div className="max-w-[700px] space-y-5 editorial-prose">
         {personalConfig.aboutParagraphs.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}

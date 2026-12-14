@@ -21,7 +21,7 @@ export const Skills: React.FC = () => {
 
       {/* Minimal inline category filter */}
       <div
-        className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-8 text-[15px] sm:text-[16px] font-sans"
+        className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1 mb-8 text-[15px] sm:text-[16px] font-sans"
         role="tablist"
         aria-label="Filter skills by category"
       >
@@ -30,7 +30,7 @@ export const Skills: React.FC = () => {
           role="tab"
           aria-selected={activeCategory === 'all'}
           onClick={() => setActiveCategory('all')}
-          className={`py-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#263B32] rounded-sm ${
+          className={`py-2 px-1 min-h-[40px] inline-flex items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#263B32] rounded-sm ${
             activeCategory === 'all'
               ? 'text-[#263B32] font-semibold underline underline-offset-4 decoration-[#263B32]'
               : 'text-[#737A75] hover:text-[#263B32]'
@@ -45,7 +45,7 @@ export const Skills: React.FC = () => {
             role="tab"
             aria-selected={activeCategory === cat.id}
             onClick={() => setActiveCategory(cat.id)}
-            className={`py-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#263B32] rounded-sm ${
+            className={`py-2 px-1 min-h-[40px] inline-flex items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#263B32] rounded-sm ${
               activeCategory === cat.id
                 ? 'text-[#263B32] font-semibold underline underline-offset-4 decoration-[#263B32]'
                 : 'text-[#737A75] hover:text-[#263B32]'

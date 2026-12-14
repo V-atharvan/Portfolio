@@ -8,7 +8,7 @@ export const Education: React.FC = () => {
     <SectionContainer id="education">
       <SectionHeading title="Education" />
 
-      <div className="max-w-[66ch]">
+      <div>
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 className="text-[18px] sm:text-[19px] font-sans font-bold text-[#303632]">
             {educationData.degree} in {educationData.field}
@@ -22,7 +22,7 @@ export const Education: React.FC = () => {
           {educationData.institution} · {educationData.location}
         </p>
 
-        <p className="mt-3 editorial-prose">
+        <p className="mt-3 editorial-prose max-w-[700px]">
           {educationData.institutionalEnvironment} Laboratory training reinforces object-oriented principles, entity-relationship modeling, relational query formulation, and defensive code design.
         </p>
 
@@ -30,7 +30,7 @@ export const Education: React.FC = () => {
           <h4 className="text-[15px] font-sans font-bold text-[#737A75]">
             Relevant coursework
           </h4>
-          <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5 font-sans text-[16px] sm:text-[17px] text-[#303632]">
+          <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1.5 font-sans text-[16px] sm:text-[17px] text-[#303632]">
             {educationData.courseworkHighlights.map((course) => (
               <li key={course} className="flex items-baseline gap-2.5">
                 <span className="font-sans text-[#737A75] select-none shrink-0" aria-hidden="true">

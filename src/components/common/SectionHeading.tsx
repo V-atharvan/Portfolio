@@ -17,7 +17,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   const isCenter = align === 'center';
 
   return (
-    <div className={`mb-7 sm:mb-9 ${isCenter ? 'text-center max-w-2xl mx-auto' : 'max-w-[68ch]'} ${className}`}>
+    <div className={`mb-7 sm:mb-9 ${isCenter ? 'text-center max-w-[700px] mx-auto' : 'max-w-[700px]'} ${className}`}>
       <h2 className="section-title-clamp font-sans font-bold tracking-tight text-[#303632]">
         {title}
       </h2>

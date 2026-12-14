@@ -60,7 +60,7 @@ export const ProjectLinksCard: React.FC<ProjectLinksCardProps> = ({
                   href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-portfolio-forest text-white text-xs font-semibold hover:bg-portfolio-forest-hover transition-colors shadow-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-forest w-full justify-center sm:w-auto"
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-md bg-portfolio-forest text-white text-xs font-semibold hover:bg-portfolio-forest-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-forest w-full justify-center sm:w-auto"
                 >
                   <GithubIcon className="w-4 h-4 text-white" />
                   <span>Explore Repository on GitHub</span>
@@ -96,7 +96,7 @@ export const ProjectLinksCard: React.FC<ProjectLinksCardProps> = ({
                   href={liveDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-portfolio-sage-light border border-portfolio-forest/25 text-portfolio-forest text-xs font-semibold hover:bg-portfolio-forest hover:text-portfolio-bg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-forest w-full justify-center sm:w-auto"
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-md bg-portfolio-sage-light border border-portfolio-forest/25 text-portfolio-forest text-xs font-semibold hover:bg-portfolio-forest hover:text-portfolio-bg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-forest w-full justify-center sm:w-auto"
                 >
                   <span>Launch Live Deployed Prototype</span>
                   <ExternalLink className="w-3.5 h-3.5" />

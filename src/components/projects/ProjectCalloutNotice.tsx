@@ -57,7 +57,7 @@ export const ProjectCalloutNotice: React.FC<ProjectCalloutNoticeProps> = ({ noti
         </span>
       </div>
 
-      <p className="text-xs sm:text-sm leading-relaxed pl-7">
+      <p className="text-xs sm:text-sm leading-relaxed sm:pl-7">
         {notice.content}
       </p>
     </div>

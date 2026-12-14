@@ -18,7 +18,7 @@ export const SectionContainer: React.FC<SectionContainerProps> = ({
   return (
     <section
       id={id}
-      className={`py-10 sm:py-14 bg-[#F7F7F2] scroll-mt-6 ${
+      className={`py-12 sm:py-16 lg:py-20 bg-[#F7F7F2] scroll-mt-6 ${
         hasBorderTop ? 'border-t border-[#E5E7E2]' : ''
       } ${className}`}
     >

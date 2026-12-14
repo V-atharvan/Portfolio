@@ -17,6 +17,7 @@ import { ProjectRoadmapSection } from '../components/projects/ProjectRoadmapSect
 import { ProjectLinksCard } from '../components/projects/ProjectLinksCard';
 import { ProjectNavigationFooter } from '../components/projects/ProjectNavigationFooter';
 import { Button } from '../components/ui/Button';
+import { Container } from '../components/layout/Container';
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -39,22 +40,24 @@ export const ProjectDetailPage: React.FC = () => {
 
   if (!project) {
     return (
-      <main className="min-h-[70vh] bg-[#F7F7F2] py-16 px-5 sm:px-8">
-        <div className="max-w-[840px] mx-auto border border-[#E5E7E2] rounded-lg bg-[#FAF9F5] p-8 sm:p-10 space-y-4">
-          <span className="text-xs font-mono text-[#737A75] block">404 — Not found</span>
-          <h1 className="text-2xl font-sans font-bold text-[#303632]">
-            Project Case Study Not Found
-          </h1>
-          <p className="text-[16px] font-sans text-[#737A75] leading-relaxed max-w-[60ch]">
-            The requested project identifier <code className="bg-[#E9EEE7] px-1.5 py-0.5 rounded text-[#263B32] font-mono text-xs">{slug}</code> does not match any documented engineering case study in the portfolio.
-          </p>
-          <div className="pt-2">
-            <Button variant="secondary" to="/#projects" className="inline-flex items-center gap-2">
-              <ArrowLeft className="w-4 h-4" />
-              <span>Return to Projects</span>
-            </Button>
+      <main className="min-h-[70vh] bg-[#F7F7F2] py-16">
+        <Container>
+          <div className="border border-[#E5E7E2] rounded-lg bg-[#FAF9F5] p-8 sm:p-10 space-y-4">
+            <span className="text-xs font-mono text-[#737A75] block">404 — Not found</span>
+            <h1 className="text-2xl font-sans font-bold text-[#303632]">
+              Project Case Study Not Found
+            </h1>
+            <p className="text-[16px] font-sans text-[#737A75] leading-relaxed max-w-[700px]">
+              The requested project identifier <code className="bg-[#E9EEE7] px-1.5 py-0.5 rounded text-[#263B32] font-mono text-xs">{slug}</code> does not match any documented engineering case study in the portfolio.
+            </p>
+            <div className="pt-2">
+              <Button variant="secondary" to="/#projects" className="inline-flex items-center gap-2">
+                <ArrowLeft className="w-4 h-4" />
+                <span>Return to Projects</span>
+              </Button>
+            </div>
           </div>
-        </div>
+        </Container>
       </main>
     );
   }
@@ -63,8 +66,8 @@ export const ProjectDetailPage: React.FC = () => {
   const nextProject = currentIndex < projectCaseStudies.length - 1 ? projectCaseStudies[currentIndex + 1] : null;
 
   return (
-    <main className="py-6 sm:py-10 bg-[#F7F7F2] min-h-screen">
-      <article className="max-w-[840px] mx-auto px-5 sm:px-8 space-y-10 sm:space-y-12">
+    <main className="py-8 sm:py-12 lg:py-14 bg-[#F7F7F2] min-h-screen">
+      <Container as="article" className="space-y-10 sm:space-y-12">
         {/* Section A: Project Header & Hero */}
         <ProjectDetailHeader
           project={project}
@@ -138,7 +141,7 @@ export const ProjectDetailPage: React.FC = () => {
           currentIndex={currentIndex}
           totalProjects={projectCaseStudies.length}
         />
-      </article>
+      </Container>
     </main>
   );
 };

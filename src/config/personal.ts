@@ -15,6 +15,10 @@ export interface PersonalConfig {
     location: string;
   };
   primaryTechnicalInterests: string[];
+  photo?: {
+    src: string;
+    alt: string;
+  };
   contact: {
     heading: string;
     description: string;

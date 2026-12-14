@@ -29,7 +29,7 @@ export default {
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       maxWidth: {
-        'container': '840px',
+        'container': '1000px',
       },
       screens: {
         'xs': '375px',

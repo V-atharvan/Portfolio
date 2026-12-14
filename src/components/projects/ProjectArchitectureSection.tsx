@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, ArrowRight, CheckCircle2, Cpu, Database, Network, Server, Workflow } from 'lucide-react';
+import { ArrowDown, CheckCircle2, Cpu, Database, Network, Server, Workflow } from 'lucide-react';
 import type { ProjectArchitectureStep } from '../../types/portfolio';
 
 interface ProjectArchitectureSectionProps {
@@ -87,7 +87,7 @@ export const ProjectArchitectureSection: React.FC<ProjectArchitectureSectionProp
         </div>
 
         {/* Step-by-Step Architecture Pipeline */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 relative">
           {steps.map((step, idx) => (
             <div key={idx} className="relative flex flex-col justify-between min-w-0">
               {/* Step Card */}
@@ -123,12 +123,12 @@ export const ProjectArchitectureSection: React.FC<ProjectArchitectureSectionProp
                 {(step.input || step.output) && (
                   <div className="pt-2 border-t border-portfolio-border/70 space-y-1 text-[10px] font-mono min-w-0">
                     {step.input && (
-                      <div className="text-portfolio-muted truncate" title={`Input: ${step.input}`}>
+                      <div className="text-portfolio-muted break-words" title={`Input: ${step.input}`}>
                         <span className="text-portfolio-charcoal font-semibold">In:</span> {step.input}
                       </div>
                     )}
                     {step.output && (
-                      <div className="text-portfolio-forest truncate" title={`Output: ${step.output}`}>
+                      <div className="text-portfolio-forest break-words" title={`Output: ${step.output}`}>
                         <span className="text-portfolio-forest font-bold">Out:</span> {step.output}
                       </div>
                     )}
@@ -136,16 +136,11 @@ export const ProjectArchitectureSection: React.FC<ProjectArchitectureSectionProp
                 )}
               </div>
 
-              {/* Connecting Arrows: Desktop (horizontal right) & Mobile/Tablet (vertical down) */}
+              {/* Mobile vertical connecting arrow */}
               {idx < steps.length - 1 && (
-                <>
-                  <div className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-portfolio-border items-center justify-center text-portfolio-forest shadow-subtle">
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="flex lg:hidden justify-center py-2 text-portfolio-forest" aria-hidden="true">
-                    <ArrowDown className="w-4 h-4" />
-                  </div>
-                </>
+                <div className="flex sm:hidden justify-center py-2 text-portfolio-forest" aria-hidden="true">
+                  <ArrowDown className="w-4 h-4" />
+                </div>
               )}
             </div>
           ))}
