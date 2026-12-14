@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from 'react';
+import { Component, useState, lazy, Suspense, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
 import { BottomNav } from './components/layout/BottomNav';
@@ -6,6 +6,45 @@ import { Footer } from './components/layout/Footer';
 import { ResumeModal } from './components/common/ResumeModal';
 import { HomePage } from './pages/HomePage';
 import { useSectionNavigation } from './hooks/useSectionNavigation';
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+  message: string;
+}
+
+class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false, message: '' };
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return { hasError: true, message: error.message || 'Unexpected rendering error.' };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('Portfolio render error:', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-[#F7F7F2] text-[#303632] px-5">
+          <div className="max-w-md border border-[#E5E7E2] rounded-lg bg-[#FAF9F5] p-6 space-y-3">
+            <h1 className="text-xl font-bold text-[#303632]">Unable to render page</h1>
+            <p className="text-sm text-[#737A75] leading-relaxed">{this.state.message}</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-4 py-2 rounded-md bg-[#E9EEE7] text-[#263B32] border border-[#263B32]/25 text-sm font-medium"
+            >
+              Reload page
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
 
 // Route-level code splitting for production performance
 const ProjectDetailPage = lazy(() =>
@@ -56,9 +95,11 @@ function AppShell() {
 
 export function App() {
   return (
-    <Router>
-      <AppShell />
-    </Router>
+    <AppErrorBoundary>
+      <Router>
+        <AppShell />
+      </Router>
+    </AppErrorBoundary>
   );
 }
 

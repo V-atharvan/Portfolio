@@ -17,6 +17,7 @@ const TRACKED_SECTION_IDS = Object.keys(SECTION_TO_NAV_MAP);
 function prefersReducedMotion(): boolean {
   return (
     typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
 }
@@ -164,6 +165,25 @@ export function useSectionNavigation() {
       }
     };
 
+    if (typeof IntersectionObserver === 'undefined') {
+      const handleFallbackScroll = () => {
+        if (observerEdgeRafRef.current !== null) return;
+        observerEdgeRafRef.current = window.requestAnimationFrame(() => {
+          observerEdgeRafRef.current = null;
+          resolveActiveSection();
+        });
+      };
+      window.addEventListener('scroll', handleFallbackScroll, { passive: true });
+      resolveActiveSection();
+      return () => {
+        window.removeEventListener('scroll', handleFallbackScroll);
+        if (observerEdgeRafRef.current !== null) {
+          window.cancelAnimationFrame(observerEdgeRafRef.current);
+          observerEdgeRafRef.current = null;
+        }
+      };
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -223,6 +243,11 @@ export function useSectionNavigation() {
 
     const targetId = location.hash ? location.hash.replace('#', '') : 'hero';
     const mappedNav = SECTION_TO_NAV_MAP[targetId];
+
+    // On initial mount at `/` without a hash while already at top, avoid redundant scrollTo
+    if (!location.hash && window.scrollY === 0) {
+      return;
+    }
 
     let attempts = 0;
     const tryScroll = () => {
